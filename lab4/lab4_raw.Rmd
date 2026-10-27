@@ -165,22 +165,22 @@ abline(mtcars_model, lwd = 1.5, lty = 2)
 
 ## Question 3
 
-Explain the difference between the correlation coefficient and the goodness of fit value.
+Explain whether the linear regression line is a good model for the chosen variables from **Question 2**. 
 
 **Answer:** *Delete this text and type in your answer.*
 
 ## Question 4
 
-Explain whether the linear regression line is a good model for the chosen variables from **Question 2**. 
+Explain the difference between the correlation coefficient and the goodness of fit value.
 
 **Answer:** *Delete this text and type in your answer.*
 
 ## Question 5
 
-5.  Using the Iris dataset from Lab 2, create a scatterplot of two
-    variables of your choosing with a linear regression line. Is the
-    linear regression model a good fit? Explain your answer. (Hint: You
-    may want to use a Residual Plot to support your explanation.)
+Using the Iris dataset from Lab 2, create a scatterplot of two
+variables of your choosing with a linear regression line. Is the
+linear regression model a good fit? Explain your answer. (Hint: You
+may want to use a Residual Plot to support your explanation.)
 
 ```{r}
 url <- "https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"
