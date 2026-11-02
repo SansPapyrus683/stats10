@@ -72,36 +72,32 @@ Make sure to clean the dataset by removing all rows with NA values.
 # Check along the UrbanPop column which rows have a value ABOVE 75
 pop_above_75 <- usa_cleaned_df$UrbanPop > 75
 
-# usa_cleaned_df$Assault[pop_above_75]: Retrieve only rows under Assult with UrbanPop > 75
+# usa_cleaned_df$Murder[pop_above_75]: Retrieve only rows under Murder with UrbanPop > 75
 
 # Mean
-mean(usa_cleaned_df$Assault[pop_above_75])
+mean(usa_cleaned_df$Murder[pop_above_75])
 
 # Standard Deviation
-sd(usa_cleaned_df$Assault[pop_above_75])
+sd(usa_cleaned_df$Murder[pop_above_75])
 
 # No. Observation
-length(usa_cleaned_df$Assault[pop_above_75])
+length(usa_cleaned_df$Murder[pop_above_75])
 ```
 
 **`UrbanPop` below 65:**
 ```{r}
 # Fill in the dots (...). Check the previous chunk in case you are stuck
-# Check along the UrbanPop column which rows have a value BELOW 65
-pop_below_65 <- usa_cleaned_df$UrbanPop < 65
-
-# Hint:
-# usa_cleaned_df$Assault[pop_above_75]: Retrieve only rows under Assult with UrbanPop > 75
-# What should you do to get only rows with UrbanPop < 65?
+# Check along the UrbanPop column which rows have a value BELOW 60
+pop_below_60 <- usa_cleaned_df$UrbanPop < 60
 
 # Mean
-mean(usa_cleaned_df$Assault[pop_below_65])
+mean(usa_cleaned_df$Murder[pop_below_60])
 
 # Standard Deviation
-sd(usa_cleaned_df$Assault[pop_below_65])
+sd(usa_cleaned_df$Murder[pop_below_60])
 
 # No. Observation
-length(usa_cleaned_df$Assault[pop_below_65])
+length(usa_cleaned_df$Murder[pop_below_60])
 ```
 
 ## Question 3
@@ -123,7 +119,7 @@ hist(
 )
 ```
 
-**Answer:** The distribution apppears to be right-skewed, with a center at around 7 and a spread of around 4.29.
+**Answer:** The distribution apppears to be right-skewed, with a median of 7.2 and an IQR of 7.
 
 ## Question 4
 
@@ -176,6 +172,6 @@ abline(usa_model, lwd = 1.5, lty = 2)
 
 ## Question 5
 
-Consider the linear regression model from **Question 3**. Explain whether the model is a good fit.
+Consider the linear regression model from **Question 4**. Explain whether the model is a good fit.
 
 **Answer:** Given the abysmally low R-squared value of 0.03, this model is not a good fit.
