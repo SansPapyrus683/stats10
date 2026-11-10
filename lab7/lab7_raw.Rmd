@@ -1,0 +1,61 @@
+---
+title: "Stats 10 Lab 7 Report Template"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Lab 7 Exercises
+
+1.  In your own words, what is the difference between the Probability Density Function and the Cumulative Density Function (PDF and CDF)?
+
+**Answer:** *Delete this text and type in your answer.*
+
+
+2.  Say that the scores on a final exam can be modeled by a normal distribution with a mean of 73 and a standard deviation of 8.5. Find the probability that a student gets a score of 60 or lower on the final exam, and find the probability that a student gets a score of 90 or higher.
+
+```{r}
+# Probability that a student gets a score of 60 or lower
+pnorm(..., mean = ..., sd = ...)
+
+# Probability that a student gets a score of 90 or higher
+pnorm(...)
+```
+
+**Answer:** *Delete this text and type in your answer.*
+
+
+
+3.  Consider a distribution of the depth column from the quakes dataset (use ?quakes for more information on the dataset). Find the values associated with the 25th, 50th, and 75th percentiles of the depth column. Assume the depth column is normally distributed.
+
+    Hint: First, find the mean and sd of the depth column.
+
+```{r}
+quakes_df <- quakes
+
+depth_mean <- ...
+depth_sd <- ...
+
+qnorm(...)
+```
+
+**Answer:** *Delete this text and type in your answer.*
+
+
+4.  Compare your answer from the previous question with the value from a z-table. Make sure to convert the z-scores to original units. Between your results from both questions, which values are more precise and why?
+
+```{r}
+# z-scores found on table:
+z_scores <- c(..., ..., ...)
+
+values <- ... #calculate using depth_mean and z_scores
+
+print(values)
+```
+
+**Answer:** *Delete this text and type in your answer.*
+

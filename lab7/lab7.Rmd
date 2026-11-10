@@ -1,0 +1,75 @@
+---
+title: "Stats 10 Lab 7 Report"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Lab 7 Exercises
+
+1.  In your own words, what is the difference between the Probability Density Function and the Cumulative Density Function (PDF and CDF)?
+
+**Answer:** The PDF itself is basically any nonnegative function that integrates to $1$.
+Since the domain is continuous, we can't really talk about it measuring the chance
+of any specific value occurring unless we integrate it over some interval.
+The CDF is a bit easier to explain- $C(x)$ would just be the chance of
+the sampled value being at or less than $x$.
+
+
+2.  Say that the scores on a final exam can be modeled by a normal distribution with a mean of 73 and a standard deviation of 8.5.
+    Find the probability that a student gets a score of 60 or lower on the final exam, and find the probability that a student gets a score of 90 or higher.
+
+```{r}
+mean <- 73
+sd <- 8.5
+
+# Probability that a student gets a score of 60 or lower
+pnorm(60, mean = mean, sd = sd)
+
+# Probability that a student gets a score of 90 or higher
+pnorm(90, mean = mean, sd = sd, lower.tail = FALSE)
+```
+
+3.  Consider a distribution of the depth column from the quakes dataset (use ?quakes for more information on the dataset).
+    Find the values associated with the 25th, 50th, and 75th percentiles of the depth column.
+    Assume the depth column is normally distributed.
+
+    Hint: First, find the mean and sd of the depth column.
+
+```{r}
+quakes_df <- quakes
+
+depth_mean <- mean(quakes_df$depth)
+depth_sd <- sd(quakes_df$depth)
+
+qnorm(.25, mean = depth_mean, sd = depth_sd)
+qnorm(.5, mean = depth_mean, sd = depth_sd)
+qnorm(.75, mean = depth_mean, sd = depth_sd)
+```
+
+4.  Compare your answer from the previous question with the value from a z-table.
+    Make sure to convert the z-scores to original units.
+    Between your results from both questions, which values are more precise and why?
+
+```{r}
+# z-scores found on table:
+z_scores <- c(-.67, 0, .67)
+
+# calculate using depth_mean and z_scores
+values <- depth_mean + z_scores * depth_sd
+
+values
+```
+
+```{r}
+quantile(quakes_df$depth, probs = c(0.25, 0.5, 0.75))
+```
+
+**Answer:** The results using `qnorm` should be more precise since the z-scores
+from the table don't correlate to the exact probabilities that I want.
+However, since `quakes_df$depth` actually follows a bimodal distribution,
+both in reality are horribly inaccurate.
