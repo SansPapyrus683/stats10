@@ -1,0 +1,243 @@
+---
+title: "Stats 10 Lab 8 Report Template"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Lab 8 Exercises
+
+# Exercise 1
+
+Given a normal distribution with a mean of 5 and standard deviation of 2:
+
+## Part a
+
+Generate 100 random values from this distribution using `rnorm()`. Print the first 6 values, and then calculate the sample proportion of values that are less than or equal to 7.
+
+**Sample 1: **
+```{r}
+# Example Sampling Code:
+
+# Setting the seed number allows you to obtain reproducible results
+# IMPORTANT: You only need to set the seed once!
+set.seed(123)
+
+# rnorm(n, mean = a, sd = b): From a normal distribution with mean a, 
+# standard deviation b, generate a random sample with size n
+
+# From a normal distribution with mean 5, standard deviation 2
+# Generate a random sample with size 100
+sample1 <- rnorm(n = 100, mean = 5, sd = 2)
+
+# Use head() to print out the 1st six values
+head(sample1)
+
+# Calculate the below-or-at-7 sample proportion 
+p_hat1 <- mean(sample1 <= 7)
+p_hat1
+```
+
+## Part b
+
+Repeat **Part a** five times to obtain five different sample proportions. Compare these five values to each other and to the true population proportion of values less than or equal to 7.
+
+Explain what you observe.
+
+Hint: Use `pnorm()` to determine the true proportion of values equal to or below 7.
+
+**Sample 2: **
+```{r}
+set.seed(789) # set to a number of your choice
+
+# Fill in the dots (...). 
+# IMPORTANT: Running rnorm() again multiple times even with the SAME mean 
+# and standard deviation will produce multiple DIFFERENT samples
+
+# From a normal distribution with mean 5, standard deviation 2
+# Generate a random sample with size 100
+sample2 <- rnorm(n = ..., mean = ..., sd = ...)
+
+# Use head() to print out the 1st six values
+head(sample2)
+
+# Calculate the below-or-at-7 sample proportion 
+p_hat2 <- mean(sample2 <= 7)
+p_hat2
+```
+
+**Sample 3: **
+```{r}
+# Fill in the dots (...). 
+# IMPORTANT: Running rnorm() again multiple times even with the SAME mean 
+# and standard deviation will produce multiple DIFFERENT samples
+
+# From a normal distribution with mean 5, standard deviation 2
+# Generate a random sample with size 100
+sample3 <- rnorm(n = ..., mean = ..., sd = ...)
+
+# Use head() to print out the 1st six values
+head(sample3)
+
+# Calculate the below-or-at-7 sample proportion 
+p_hat3 <- mean(sample3 <= 7)
+p_hat3
+```
+
+**Sample 4: **
+```{r}
+# Fill in the dots (...). 
+# IMPORTANT: Running rnorm() again multiple times even with the SAME mean 
+# and standard deviation will produce multiple DIFFERENT samples
+
+# From a normal distribution with mean 5, standard deviation 2
+# Generate a random sample with size 100
+sample4 <- rnorm(n = ..., mean = ..., sd = ...)
+
+# Use head() to print out the 1st six values
+head(sample4)
+
+# Calculate the below-or-at-7 sample proportion 
+p_hat4 <- mean(sample4 <= 7)
+p_hat4
+```
+
+**Sample 5: **
+```{r}
+# Fill in the dots (...). 
+# IMPORTANT: Running rnorm() again multiple times even with the SAME mean 
+# and standard deviation will produce multiple DIFFERENT samples
+
+# From a normal distribution with mean 5, standard deviation 2
+# Generate a random sample with size 100
+sample5 <- rnorm(n = ..., mean = ..., sd = ...)
+
+# Use head() to print out the 1st six values
+head(sample5)
+
+# Calculate the below-or-at-7 sample proportion 
+p_hat5 <- mean(sample5 <= 7)
+p_hat5
+```
+
+**Population Proportion: **
+```{r}
+# In other words, given a normal distribution with mean 5 and standard deviation 2,
+# What is the probability to obtain a value that is below-or-at-7
+
+# pnorm(q, mean = a, sd = b): From a normal distribution with mean a, 
+# standard deviation b, calculate the probability to obtain a value below-or-at q
+
+# From a normal distribution with mean 5, standard deviation 2,
+# calculate the probability to obtain a value below-or-at 7
+p_pop <- pnorm(q = 7, mean = 5, sd = 2)
+p_pop
+
+# IMPORTANT: For your Final, you will not need to remember rnorm() and pnorm()
+# We can calculate this with the UCLA Stats Calculator:
+# http://shiny.stat.ucla.edu/StatsCalculator/
+```
+
+**Answer:** *Delete this text and type in your answer.*
+
+# Exercise 2
+
+In this exercise, you will investigate the depth variable from the quakes dataset to determine if the Central Limit Theorem (CLT) holds true for a new parameter. Your goal is to generate a sampling distribution for the proportion of earthquakes with a depth under 150 km.
+
+## Read in the `quakes` dataset:
+
+```{r}
+# IMPORTANT: We are treating values under the depth column as our POPULATION
+# From these values or POPULATION, we are drawing our SAMPLES
+quakes_df <- quakes
+head(quakes_df)
+```
+
+## Part a
+
+**Verification of Conditions:** Before running your simulation, verify the necessary CLT conditions in the context of this specific sample ($n = 90$). Show your calculations for each requirement and conclude whether or not the CLT can be reliably applied in this case.
+
+```{r}
+# IMPORTANT: 
+# You assume samples are Randomly and Independently drawn, unless stated otherwise.
+# We then only need to check the Large Sample condition.
+
+# Save the sample size n = 90
+n <- ...
+
+# Calculate the population proportion 
+p_pop <- mean(quakes_df$... < 150)
+
+# Check the Large Sample condition AKA:
+# np >= 10 & n(1 - p) >= 10
+n * ... >= 10
+n * (1 - ...) >= 10
+```
+
+**Answer:** *Delete this text and type in your answer.*
+
+## Part b
+
+**Simulation and Visualization:** Once the conditions are verified, draw 300 random samples of the depth variable, where each sample consists of 90 depth values taken without replacement. Generate a sampling distribution of the resulting sample proportions ($\hat{p}$) and plot this distribution using a histogram.
+
+**Simulation: **
+```{r}
+# sample() allows us to draw one random sample from the population.
+# replicate() allows us to replicate running sample() n times.
+depth_samples <- replicate(n = ..., 
+                           sample(x = quakes_df$..., 
+                                  size = ...))
+
+# For each value in each sample, check whether it is under 150
+depth_under_150 <- depth_samples < 150
+
+# Samples are saved as columns, so we take the mean by columns
+p_hat_samples <- colMeans(depth_under_150)
+
+# Use head() to print out the 1st six sample proportions
+head(p_hat_samples)
+```
+
+**Visualization: **
+```{r}
+# Plot your obtained sample proportions (p_hat_samples)
+
+# main: Title the plot (character)
+# xlab: Label the horizontal or x-axis (character)
+
+hist(
+  ...,
+  main = "...",
+  xlab = "..."
+)
+```
+
+## Part c
+
+**Comparison:** Calculate the true population proportion of earthquake depths under 150 and compare it to the center of your sampling distribution. Use your visualization to discuss how well the simulation represents the population parameter and whether the results align with the expectations of the CLT.
+
+```{r}
+set.seed(123)
+# Same histogram code as above, but we use abline() to add a vertical line!
+
+hist(
+  ...,
+  main = "...",
+  xlab = "..."
+)
+
+# abline(v = x) add a vertical line at the value x
+# We want a vertical line at the population proportion (p_pop)
+
+# lwd: Line width
+# lty: Line type (lty = 2 makes dashed lines); see https://r-charts.com/base-r/line-types/
+abline(v = p_pop, col = "red", lwd = 1.5, lty = 2)
+```
+
+**Answer:** *Delete this text and type in your answer.*
+
+
