@@ -1,0 +1,278 @@
+---
+title: "Stats 10 Lab 9 Report"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Lab 9 
+
+# Exercise 1
+
+A survey of 800 randomly selected adults in a country found that 656 of them believed that protecting the rights of those with unpopular views is a very important component of a strong democracy.
+Find and interpret a 95% confidence interval for the proportion of adults in the country who believe that protecting the rights of those with unpopular views is a very important component of a strong democracy.
+
+**Step 1: Summary**
+```{r}
+# From the question, write down sample size (n) and proportion (p hat)
+n <- 800
+p_hat <- 656 / n
+```
+
+**Step 2: Checking the Central Limit Theorem**
+```{r}
+# The adults are "randomly selected", so we assume Independent & Random
+# Thus, we only need to check Large Sample aka Succeses & Failures
+# We do not have the population proportion (p), so use p hat!
+
+# Expected No. Successes is AT LEAST 10: n * p >= 10
+n * p_hat >= 10
+
+# Expected No. Failures is AT LEAST 10: n * (1 - p) >= 10
+n * (1 - p_hat) >= 10
+```
+
+**Step 3: Construct the CI**
+```{r}
+# CI = [p hat - z crit * SE, p hat + z crit * SE]
+
+# z crit is the critical value, which depends on the CONFIDENCE LEVEL
+# For the 90% CI, the critical value is 1.645
+# For the 95% CI, the critical value is 1.960
+# For the 99% CI, the critical value is 2.576
+z_crit95 <- 1.96
+
+# For the one sample proportion case, the Standard Error (SE) is:
+# SE = sqrt(p * (1 - p) / n)
+# Again, we do not have p, so approximate with p hat instead:
+# SE hat = sqrt(p hat * (1 - p hat) / n)
+SE_hat <- sqrt(p_hat * (1 - p_hat) / n)
+
+# Margin of Error (MoE): z_crit * SE
+MoE95 <- z_crit95 * SE_hat
+
+# Lower Bound: p hat - z_crit * SE = p hat - MoE
+lower95 <- p_hat - MoE95
+
+# Upper Bound: p hat + z_crit * SE = p hat + MoE
+upper95 <- p_hat + MoE95
+
+# Use c() to combine the bounds together
+ci95 <- c(lower95, upper95)
+ci95
+
+# The CI's width is the upper bound minus the lower bound
+upper95 - lower95
+
+# The CI's width is also always equal to twice the MoE
+2 * MoE95
+```
+
+**Answer:** We are 95% confident that the proportion of adults in the country who believe that protecting the rights of those with unpopular views is a very important component of a strong democracy lies between 79.34% and 84.66%.
+
+# Exercise 2
+
+Would a confidence interval with a confidence level of 90% be wider or narrower than one with a confidence level of 95%? Explain why or why not. Create both CIs using the previous question's information to support your answer.
+
+```{r}
+# With the approximated SE hat = sqrt(p hat * (1 - p hat) / n):
+# CI = [p hat - z_crit * SE hat, p hat + z_crit * SE hat]
+# We use the same sample. Thus, p hat, n, & SE hat remains unchanged!
+
+# NOTE: DECREASING THE CONFIDENCE LEVEL DECREASES THE CRITICAL VALUE:
+# For the 90% CI, the critical value is 1.645
+# For the 95% CI, the critical value is 1.960
+z_crit90 <- 1.645
+
+# The steps to calculate the 90% CI is the same as above.
+# The only exception is that we are using z crit = 1.645!
+# Again, p hat and SE hat are the same since we use the same sample!
+
+# Margin of Error (MoE): z_crit * SE
+MoE90 <- z_crit90 * SE_hat
+
+# Lower Bound: p hat - z_crit * SE = p hat - MoE
+lower90 <- p_hat - MoE90
+
+# Upper Bound: p hat + z_crit * SE = p hat + MoE
+upper90 <- p_hat + MoE90
+
+# Use c() to combine the bounds together
+ci90 <- c(lower90, upper90)
+ci90
+
+# Once again, we calculate the new CI's width in both ways
+upper90 - lower90
+2 * MoE90
+```
+
+**Answer:** Since the critical value for a 90% confidence interval is slightly lower, we can expect a narrower confidence interval than the one we previously got.
+
+# Exercise 3
+
+Download and read `births.csv`. Sample the weights of 100 randomly selected births with replacement from the dataset.
+Based on the sample, create and interpret a 95% confidence interval for the proportion of births with a baby weight less than but not including 115 ounces.
+
+**Read in the births.csv data: **
+```{r}
+births_df <- read.csv("births.csv")
+head(births_df)
+```
+
+**Sampling: **
+```{r}
+# IMPORTANT: DO NOT CHANGE THIS SEED NUMBER!
+set.seed(12)
+
+# From the weight column, randomly sample 100 values
+sample_weights <- sample(x = births_df$weight, size = 100)
+head(sample_weights)
+```
+
+**Construct the CI: **
+```{r}
+# Follow the steps above to construct the 95% CI with your sample!
+# You can skip checking the conditions!
+
+# You are given n = 100. Calculate the sample proportion p hat.
+n <- 100
+p_hat <- mean(sample_weights < 115)
+
+# For the 95% CI, the critical value is 1.960
+z_crit95 <- 1.96
+
+# Approximate the Standard Error (SE) with p hat:
+# SE hat = sqrt(p hat * (1 - p hat) / n)
+SE_hat <- sqrt(p_hat * (1 - p_hat) / n)
+
+# Margin of Error (MoE): z_crit * SE
+MoE95 <- z_crit95 * SE_hat
+
+# Lower Bound: p hat - z_crit * SE = p hat - MoE
+lower95 <- p_hat - MoE95
+
+# Upper Bound: p hat + z_crit * SE = p hat + MoE
+upper95 <- p_hat + MoE95
+
+# Use c() to combine the bounds together
+ci95 <- c(lower95, upper95)
+ci95
+```
+
+**Answer:** We're 95% confident that the proportion of births with a baby weight less than but not including 115 ounces lies between 44.23% and 63.77%.
+
+# Lab 10
+
+
+# Exercise 1
+
+Say that the national rate of adults who smoke is 11%. Using data from the `births.csv`, find if the rate that moms smoke is less than the national rate of adult smokers.
+Use a significance level of $\alpha = 0.05$ and assume that the data in `births.csv` was from random selection.
+
+## Part a
+
+Create the null and alternative hypotheses.
+
+**Answer:**
+* $H_0$: Mothers smoke at a rate equivalent to the national rate of adult smokers.
+* $H_a$: Mothers smoke at a rate less than the national rate of adult smokers.
+
+## Part b
+
+Check the Central Limit Theorem conditions.
+
+```{r}
+# Random & Independent Sample can be assumed since "random selection".
+# Thus, we only need to check the Large Sample condition.
+# However, we are assuming that H0: p = p0 is true and work with p0
+
+# Save the sample size n and the population proportion under the null p0
+n <- nrow(births_df)
+p0 <- .11
+
+# IF THE NULL IS TRUE, the expected "SUCCESS" count in a sample is above 10
+n * p0 >= 10
+
+# IF THE NULL IS TRUE, the expected "FAILURE" count in a sample is above 10
+n * (1 - p0) >= 10
+```
+
+## Part c
+
+Find and print the standard error (SE) and z-test statistic.
+
+```{r}
+# IF THE NULL IS TRUE AND THE CLT CONDITIONS HOLD,
+# the sample proportion p hat has the sampling distribution:
+# p hat ~ N(p0, SE0)
+# where SE0 is the standard error (SE) calculated with p0
+
+# Since we assume THE NULL IS TRUE, calculate the SE with p0
+# SE0 = sqrt(p0 * (1 - p0) / n)
+SE0 <- sqrt(p0 * (1 - p0) / n)
+
+# For ONE PROPORTION, the test statistic IS a z-score:
+# z = (p hat - p0) / SE0
+# It measures how many SEs AWAY FROM the population proportion p = p0
+# UNDER THE ASSUMPTION THAT THE NULL HYPOTHESIS IS INDEED TRUE
+
+# Calculate the observed sample proportion p_hat
+p_hat <- mean(births_df$Habit == "Smoker")
+
+# Calculate the z-test statistic
+# OR the z-score with the sampling distribution UNDER THE NULL:
+# p hat ~ N(p0, SE0)
+z_stat <- (p_hat - p0) / SE0
+z_stat
+```
+
+## Part d
+
+Find and print the p-value.
+
+```{r}
+# Since test statistic IS a z-score, it WILL FOLLOW the Standard Normal Z ~ N(0, 1)
+
+# To calculate the p-value in R, we use the pnorm() command:
+# lower.tail means that we are calculating P(Z >= z stat), Z ~ N(0, 1)
+# or the probability to obtain a z-stat LESS THAN OR EQUAL than observed
+# ASSUMING THAT THE NULL HYPOTHESIS IS INDEED TRUE
+pnorm(z_stat, lower.tail = TRUE)
+
+# FOOD FOR THOUGHTS: Why are we looking at LESS THAN OR EQUAL?
+```
+
+## Part e
+
+Conclude and interpret your p-value and significance level in the context of the study.
+
+**Answer:** Since the p-value of around 0.011 is less than our $\alpha=0.05$,
+we reject the null hypothesis and conclude that mothers smoke at a rate less than the national rate of adult smokers.
+
+# Exercise 2
+
+Repeat **Question 1** by using the `prop.test()` function. Make sure to state the p-value to confirm both questions have the same output and conclusion.
+
+```{r}
+prop.test(
+  # x: the number of "SUCCESSES" in our sample
+  x = sum(births_df$Habit == "Smoker"),
+
+  # n: the sample size
+  n = n,
+
+  # p: the population proportion under the null hypothesis
+  p = 0.11,
+
+  # alternative: the direction of the alternative hypothesis
+  # "two.sided" (default), "greater", or "less"
+  alternative = "less",
+
+  # conf.level: the confidence level, or one minus the significance level
+  conf.level = 1 - .05
+)
+```
